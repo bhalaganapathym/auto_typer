@@ -30,9 +30,9 @@ Whether you're managing customer support, dropping repetitive programming snippe
 
 ## 💻 Tech Stack & Developer Setup 
 
-BGM AutoTyper manages dependencies gracefully through **[uv](https://github.com/astral-sh/uv)**, Python's lightning-fast package manager.
+BGM AutoTyper can be set up via **[uv](https://github.com/astral-sh/uv)** (recommended for speed) or traditional **pip**.
 
-### Running it locally:
+### Option 1: Running locally with `uv` (Recommended)
 1. Clone the repository and navigate into the folder:
    ```bash
    git clone https://github.com/your-username/bgm-autotyper.git
@@ -48,10 +48,31 @@ BGM AutoTyper manages dependencies gracefully through **[uv](https://github.com/
    uv run main.py
    ```
 
+### Option 2: Running locally with standard `pip`
+1. Clone the repository and navigate into the folder.
+2. (Optional but recommended) Create a virtual environment:
+   ```bash
+   python -m venv venv
+   venv\Scripts\activate
+   ```
+3. Install the dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+4. Run the script!
+   ```bash
+   python main.py
+   ```
+
 ### Building the Executable:
 If you want to compile your own `.exe` from the source script:
+**Using uv:**
 ```bash
 uv run pyinstaller --noconsole --onefile main.py
+```
+**Using pip:**
+```bash
+pyinstaller --noconsole --onefile main.py
 ```
 The resulting executable will gracefully appear in the `/dist` directory.
 
